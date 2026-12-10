@@ -59,6 +59,12 @@ environment.systemPackages = with pkgs; [
 ];
 ```
 
+### Widevine DRM
+
+Open a site that requires DRM and choose **Allow** when Helium asks to install Widevine. If component updates are off, enable them under Helium services at `helium://settings/privacy/services`, then reload the site. On Linux, relaunch Helium when prompted.
+
+Helium downloads and updates Widevine, so the CDM version can change independently of the flake lock. The flake uses upstream's prebuilt Helium because compiling Chromium for every release would take more time and compute than this project can sustain.
+
 ## Development
 
 To build the package locally:
