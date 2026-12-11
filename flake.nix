@@ -161,6 +161,11 @@
               runHook postInstall
             '';
 
+          postFixup = pkgs.lib.optionalString pkgs.stdenv.hostPlatform.isLinux ''
+            # Use the loader that searches the NixOS graphics driver directory.
+            ln -sfT "${pkgs.lib.getLib pkgs.vulkan-loader}/lib/libvulkan.so.1" "$out/opt/helium/libvulkan.so.1"
+          '';
+
           desktopItems = pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [
             (pkgs.makeDesktopItem {
               name = "helium";
